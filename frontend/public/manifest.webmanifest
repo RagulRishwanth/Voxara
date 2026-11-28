@@ -1,0 +1,17 @@
+{
+  "name": "Voxara",
+  "short_name": "Voxara",
+  "description": "Intelligence behind voice.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F8FD",
+  "theme_color": "#2C88D9",
+  "icons": [
+    {
+      "src": "/voxara-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

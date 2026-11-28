@@ -1,0 +1,39 @@
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Secrets & local env files (never bake into images)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Python virtualenvs & caches
+venv
+.venv
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache
+
+# Node & Next.js build artifacts
+node_modules
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# Runtime SQLite databases & generated storage (mounted as Docker volumes)
+backend/data
+backend/storage
+
+# Local scratch media & reference files (keep data/product_pdfs/!)
+sam2.mp3
+insurevoice_output.json
+design-reference
+samples

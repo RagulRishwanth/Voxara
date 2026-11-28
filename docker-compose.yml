@@ -1,0 +1,62 @@
+# Voxara — Single-Command Docker Compose Setup
+# Start with: docker compose up --build
+# No .env file is required; all environment variables have safe defaults.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: voxara-backend
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DEV_AUTH_MODE: ${DEV_AUTH_MODE:-true}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      ALLOW_DEV_API_KEY_FALLBACK: ${ALLOW_DEV_API_KEY_FALLBACK:-false}
+      API_KEY_ENCRYPTION_SECRET: ${API_KEY_ENCRYPTION_SECRET:-}
+      SUPABASE_URL: ${SUPABASE_URL:-}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+      STORAGE_BUCKET: ${STORAGE_BUCKET:-insurevoice-assets}
+      RETAIN_RAW_AUDIO: ${RETAIN_RAW_AUDIO:-true}
+      MAX_AUDIO_UPLOAD_MB: ${MAX_AUDIO_UPLOAD_MB:-100}
+      SYNC_TRANSCRIPTION_MAX_SECONDS: ${SYNC_TRANSCRIPTION_MAX_SECONDS:-28}
+      LOCAL_DATA_DIR: /app/backend/data
+      LOCAL_STORAGE_DIR: /app/backend/storage
+    volumes:
+      - voxara_data:/app/backend/data
+      - voxara_storage:/app/backend/storage
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    container_name: voxara-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  voxara_data:
+  voxara_storage:

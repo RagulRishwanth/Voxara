@@ -1,0 +1,211 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Voxara design tokens — single source of truth for color, radius and shadow.
+   Components must use the semantic utilities (bg-card, text-ink, border-line…)
+   and never hardcode hex values.
+   ========================================================================== */
+:root {
+  --vx-page: #f4f8fd;
+  --vx-card: #ffffff;
+  --vx-surface: #f1f7fe;
+  --vx-side: #ffffff;
+  --vx-line: #e4edf8;
+  --vx-ink: #0c1a2e;
+  --vx-muted: #6b7b93;
+  --vx-accent: #2c88d9;
+  --vx-accent-2: #5bb8f2;
+  --vx-tint: #e3f2fd;
+  --vx-glow: rgba(91, 184, 242, 0.35);
+  --vx-amber: #e8900c;
+  --vx-amber-soft: #fff3dc;
+  --vx-green: #1fa974;
+  --vx-green-soft: #e0f6ec;
+  --vx-grad-a: #6cc4f7;
+  --vx-logo-a: #8ed6fa;
+  --vx-wave-a: #9adbfb;
+  --vx-nav: rgba(255, 255, 255, 0.94);
+  --vx-hero-a: #eaf6ff;
+  --vx-shadow: 0 1px 2px rgba(12, 26, 46, 0.04), 0 8px 24px rgba(44, 136, 217, 0.07);
+  color-scheme: light;
+}
+
+.dark {
+  --vx-page: #09111d;
+  --vx-card: #111d31;
+  --vx-surface: #0f1b2d;
+  --vx-side: #0c1728;
+  --vx-line: #1f3150;
+  --vx-ink: #eef5fd;
+  --vx-muted: #8da0bc;
+  --vx-accent: #5bb8f2;
+  --vx-accent-2: #7fcbf7;
+  --vx-tint: rgba(91, 184, 242, 0.14);
+  --vx-glow: rgba(91, 184, 242, 0.25);
+  --vx-amber: #ffba4d;
+  --vx-amber-soft: rgba(255, 186, 77, 0.14);
+  --vx-green: #3dd6a0;
+  --vx-green-soft: rgba(61, 214, 160, 0.14);
+  --vx-nav: rgba(9, 17, 29, 0.94);
+  --vx-hero-a: #16304f;
+  --vx-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--vx-page);
+  --color-card: var(--vx-card);
+  --color-surface: var(--vx-surface);
+  --color-side: var(--vx-side);
+  --color-line: var(--vx-line);
+  --color-ink: var(--vx-ink);
+  --color-muted: var(--vx-muted);
+  --color-accent: var(--vx-accent);
+  --color-accent-2: var(--vx-accent-2);
+  --color-tint: var(--vx-tint);
+  --color-vx-amber: var(--vx-amber);
+  --color-vx-amber-soft: var(--vx-amber-soft);
+  --color-vx-green: var(--vx-green);
+  --color-vx-green-soft: var(--vx-green-soft);
+
+  --font-sans: var(--font-inter), "Nirmala UI", "Noto Sans Tamil", "Tamil Sangam MN", system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), system-ui, sans-serif;
+
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
+  --shadow-xs: var(--vx-shadow);
+  --shadow-sm: var(--vx-shadow);
+
+  /* Sidebar ↔ bottom-nav switch point */
+  --breakpoint-nav: 1100px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--vx-page);
+    color: var(--vx-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--vx-ink);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--vx-muted);
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--vx-accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-tamil {
+  font-family: "Nirmala UI", "Noto Sans Tamil", "Tamil Sangam MN", "Latha", var(--font-inter), system-ui, sans-serif;
+}
+
+/* Primary button: 135° gradient + glow */
+.btn-brand {
+  background: linear-gradient(135deg, var(--vx-grad-a) 0%, var(--vx-accent) 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px var(--vx-glow);
+}
+.btn-brand:hover {
+  filter: brightness(1.04);
+}
+
+@layer components {
+  /* Shared card surface */
+  .vx-card {
+    background: var(--vx-card);
+    border: 1px solid var(--vx-line);
+    border-radius: 20px;
+    box-shadow: var(--vx-shadow);
+  }
+
+  /* Form control: 44px, 12px radius, surface background, blue focus ring */
+  .vx-input {
+    height: 44px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--vx-line);
+    background: var(--vx-surface);
+    padding: 0 14px;
+    font-size: 14px;
+    outline: none;
+  }
+  .vx-input:focus {
+    border-color: var(--vx-accent);
+    box-shadow: 0 0 0 3px var(--vx-tint);
+  }
+}
+
+/* Voice waveform */
+@keyframes vx-wave {
+  0%,
+  100% {
+    height: 8px;
+  }
+  50% {
+    height: var(--vx-wave-max, 34px);
+  }
+}
+.vx-wave-bar {
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--vx-wave-a), var(--vx-accent));
+  animation: vx-wave 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-wave-bar {
+    animation: none;
+  }
+}
+
+/* Subtle pulsing ring for active microphone recording */
+@keyframes mic-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-mic-pulse {
+  animation: mic-pulse 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Safe area padding for iOS/Android mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
