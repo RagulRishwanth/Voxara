@@ -20,9 +20,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY backend/requirements.txt /app/backend/requirements.txt
 RUN pip install --upgrade pip && pip install -r /app/backend/requirements.txt
 
-# Copy backend source and official product PDFs required by Product Intelligence
+# Copy backend source, official product PDFs, and pre-verified product catalog seed
 COPY backend /app/backend
 COPY data/product_pdfs /app/data/product_pdfs
+COPY data/seed_products.json /app/data/seed_products.json
 
 # Ensure local SQLite data and file storage directories exist (mounted as persistent volumes in Compose)
 RUN mkdir -p /app/backend/data /app/backend/storage/audio /app/backend/storage/reports

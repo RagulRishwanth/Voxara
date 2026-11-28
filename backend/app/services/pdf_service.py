@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import io
 import logging
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -112,51 +113,94 @@ _FONT_TAMIL = "Helvetica"
 
 
 def _register_unicode_fonts() -> Tuple[str, str, str]:
-    """Register Unicode & Tamil-capable fonts once for ReportLab."""
+    """Register full Latin + Unicode fonts and a separate Tamil font for Linux/Docker & Windows.
+
+    IMPORTANT: NotoSansTamil-Regular.ttf contains Tamil + digits/punctuation ONLY (no Latin A-Z glyphs).
+    On Linux/Docker we therefore register NotoSans-Regular/Bold (or DejaVuSans) as the primary font
+    and NotoSansTamil (or Lohit-Tamil) strictly for inline Tamil Unicode runs.
+    """
     global _FONTS_REGISTERED, _FONT_REGULAR, _FONT_BOLD, _FONT_TAMIL
     if _FONTS_REGISTERED:
         return _FONT_REGULAR, _FONT_BOLD, _FONT_TAMIL
 
     bundled_dir = BACKEND_DIR / "fonts"
-    candidates = [
-        (Path("C:/Windows/Fonts/Nirmala.ttc"), 0, 1),
-        (Path("C:/Windows/Fonts/NirmalaS.ttf"), None, None),
-        (bundled_dir / "NotoSansTamil-Regular.ttf", None, None),
-        (Path("/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf"), None, None),
-        (Path("/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf"), None, None),
-        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), None, None),
-    ]
 
-    for font_path, regular_idx, bold_idx in candidates:
-        if not font_path.exists():
+    # 1. Windows unified Latin + Tamil font (Nirmala UI)
+    win_nirmala = Path("C:/Windows/Fonts/Nirmala.ttc")
+    if win_nirmala.exists():
+        try:
+            pdfmetrics.registerFont(TTFont("VoxaraUnicode", str(win_nirmala), subfontIndex=0))
+            _FONT_REGULAR = "VoxaraUnicode"
+            _FONT_TAMIL = "VoxaraUnicode"
+            try:
+                pdfmetrics.registerFont(TTFont("VoxaraUnicodeBold", str(win_nirmala), subfontIndex=1))
+                _FONT_BOLD = "VoxaraUnicodeBold"
+            except Exception:
+                _FONT_BOLD = "VoxaraUnicode"
+            pdfmetrics.registerFontFamily(
+                "VoxaraUnicode",
+                normal=_FONT_REGULAR,
+                bold=_FONT_BOLD,
+                italic=_FONT_REGULAR,
+                boldItalic=_FONT_BOLD,
+            )
+            logger.info("Registered unified Latin+Tamil font from %s", win_nirmala)
+            _FONTS_REGISTERED = True
+            return _FONT_REGULAR, _FONT_BOLD, _FONT_TAMIL
+        except Exception as exc:
+            logger.warning("Could not load %s: %s", win_nirmala, exc)
+
+    # 2. Linux / Docker primary Latin + Unicode font (Noto Sans or DejaVu Sans)
+    latin_candidates = [
+        (
+            Path("/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"),
+            Path("/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"),
+        ),
+        (
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+        ),
+    ]
+    for reg_path, bold_path in latin_candidates:
+        if not reg_path.exists():
             continue
         try:
-            if font_path.suffix.lower() == ".ttc" and regular_idx is not None:
-                pdfmetrics.registerFont(TTFont("InsureVoiceUnicode", str(font_path), subfontIndex=regular_idx))
-                _FONT_REGULAR = "InsureVoiceUnicode"
-                _FONT_TAMIL = "InsureVoiceUnicode"
-                if bold_idx is not None:
-                    try:
-                        pdfmetrics.registerFont(TTFont("InsureVoiceUnicodeBold", str(font_path), subfontIndex=bold_idx))
-                        _FONT_BOLD = "InsureVoiceUnicodeBold"
-                    except Exception:
-                        _FONT_BOLD = "InsureVoiceUnicode"
-                else:
-                    _FONT_BOLD = "InsureVoiceUnicode"
+            pdfmetrics.registerFont(TTFont("VoxaraSans", str(reg_path)))
+            _FONT_REGULAR = "VoxaraSans"
+            if bold_path.exists():
+                pdfmetrics.registerFont(TTFont("VoxaraSansBold", str(bold_path)))
+                _FONT_BOLD = "VoxaraSansBold"
             else:
-                pdfmetrics.registerFont(TTFont("InsureVoiceUnicode", str(font_path)))
-                _FONT_REGULAR = "InsureVoiceUnicode"
-                _FONT_TAMIL = "InsureVoiceUnicode"
-                bold_candidate = font_path.with_name(font_path.name.replace("Regular", "Bold"))
-                if bold_candidate.exists() and bold_candidate != font_path:
-                    pdfmetrics.registerFont(TTFont("InsureVoiceUnicodeBold", str(bold_candidate)))
-                    _FONT_BOLD = "InsureVoiceUnicodeBold"
-                else:
-                    _FONT_BOLD = "InsureVoiceUnicode"
-            logger.info("Registered PDF Unicode/Tamil font from %s", font_path)
+                _FONT_BOLD = "VoxaraSans"
+            pdfmetrics.registerFontFamily(
+                "VoxaraSans",
+                normal=_FONT_REGULAR,
+                bold=_FONT_BOLD,
+                italic=_FONT_REGULAR,
+                boldItalic=_FONT_BOLD,
+            )
+            logger.info("Registered PDF Latin/Unicode font from %s", reg_path)
             break
         except Exception as exc:
-            logger.warning("Could not load font %s: %s", font_path, exc)
+            logger.warning("Could not load Latin font %s: %s", reg_path, exc)
+
+    # 3. Dedicated Tamil script font for inline Tamil runs inside Linux/Docker
+    tamil_candidates = [
+        bundled_dir / "NotoSansTamil-Regular.ttf",
+        Path("/usr/share/fonts/truetype/noto/NotoSansTamil-Regular.ttf"),
+        Path("/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf"),
+    ]
+    _FONT_TAMIL = _FONT_REGULAR
+    for tamil_path in tamil_candidates:
+        if not tamil_path.exists():
+            continue
+        try:
+            pdfmetrics.registerFont(TTFont("VoxaraTamil", str(tamil_path)))
+            _FONT_TAMIL = "VoxaraTamil"
+            logger.info("Registered PDF Tamil font from %s", tamil_path)
+            break
+        except Exception as exc:
+            logger.warning("Could not load Tamil font %s: %s", tamil_path, exc)
 
     _FONTS_REGISTERED = True
     return _FONT_REGULAR, _FONT_BOLD, _FONT_TAMIL
@@ -231,15 +275,22 @@ def _chunk_long_text(text: str, max_chars: int = 460) -> List[str]:
     return chunks or ["Not available."]
 
 
+_TAMIL_RUN_RE = re.compile(r"([\u0b80-\u0bff]+)")
+
+
 def _esc(val: Optional[Any], fallback: str = "Not provided", shape_tamil: bool = True) -> str:
     if val is None:
         return escape(fallback)
     text = str(val).strip()
     if not text:
         return escape(fallback)
-    if shape_tamil and any("\u0b80" <= c <= "\u0bff" for c in text):
+    has_tamil = any("\u0b80" <= c <= "\u0bff" for c in text)
+    if shape_tamil and has_tamil:
         text = _shape_tamil_visual(text)
-    return escape(text).replace("\n", "<br/>")
+    escaped = escape(text).replace("\n", "<br/>")
+    if has_tamil and _FONT_TAMIL != _FONT_REGULAR:
+        escaped = _TAMIL_RUN_RE.sub(rf'<font name="{_FONT_TAMIL}">\1</font>', escaped)
+    return escaped
 
 
 def _format_date(iso_str: Optional[str]) -> str:
@@ -1796,7 +1847,7 @@ class PDFService:
             "tamil_body": ParagraphStyle(
                 "tamil_body",
                 parent=base["Normal"],
-                fontName=tamil_font,
+                fontName=reg_font,
                 fontSize=9.5,
                 leading=15.2,
                 textColor=TEXT_DARK,
@@ -1804,7 +1855,7 @@ class PDFService:
             "tamil_cell": ParagraphStyle(
                 "tamil_cell",
                 parent=base["Normal"],
-                fontName=tamil_font,
+                fontName=reg_font,
                 fontSize=8.8,
                 leading=13.4,
                 textColor=TEXT_DARK,
