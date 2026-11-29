@@ -755,6 +755,7 @@ The platform brings together:
 </table>
 
 ---
+<p align="center">
   <br />
   <strong>Voxara — Intelligence Behind Voice</strong>
   <br />
