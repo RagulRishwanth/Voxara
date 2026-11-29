@@ -1,18 +1,9 @@
-
 <p align="center">
   <img
     src="data/artifacts/Voxara%20Voice%20Intelligence%20Banner%20(1).png"
     alt="Voxara - Intelligence Behind Voice"
     width="100%"
   />
-</p>
-
-<h1 align="center">Voxara</h1>
-
-<p align="center">
-  <strong>Intelligence Behind Voice</strong>
-  <br />
-  AI-Powered Voice-First Sales Intelligence for Insurance Advisors
 </p>
 
 <p align="center">
@@ -758,7 +749,7 @@ The platform brings together:
         <sub><b>Poorni</b></sub>
       </a>
       <br />
-      Contributor
+      Project Developer
     </td>
   </tr>
 </table>
