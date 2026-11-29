@@ -746,7 +746,7 @@ The platform brings together:
       <a href="https://github.com/Poorni-DataScientist">
         <img src="https://github.com/Poorni-DataScientist.png" width="100px;" alt="Poorni"/>
         <br />
-        <sub><b>Poorni</b></sub>
+        <sub><b>Poornima G</b></sub>
       </a>
       <br />
       Project Developer
