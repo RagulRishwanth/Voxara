@@ -18,8 +18,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Install Python dependencies first for optimal Docker layer caching
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY backend/requirements.txt /app/backend/requirements.txt
-RUN pip install --upgrade pip && pip install -r /app/backend/requirements.txt
+RUN uv pip install --system --no-cache -r /app/backend/requirements.txt
 
 # Copy backend source, official product PDFs, and pre-verified product catalog seed
 COPY backend /app/backend

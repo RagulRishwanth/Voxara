@@ -18,9 +18,13 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 import pdfplumber
-import pymupdf
 import requests
 from pypdf import PdfReader
+
+try:
+    import pymupdf
+except ImportError:
+    pymupdf = None
 
 from app.config.settings import get_settings
 from app.database.product_db import get_product_db
@@ -76,19 +80,21 @@ class ProductDocumentService:
             raise DocumentIngestionError("Uploaded or downloaded file is empty or too small to be a valid PDF.")
         if not data[:16].lstrip().startswith(b"%PDF-"):
             raise DocumentIngestionError("File is not a valid PDF document (missing %PDF- header).")
-        try:
-            doc = pymupdf.open(stream=data, filetype="pdf")
-            count = len(doc)
-            doc.close()
-            return count
-        except Exception:
+        if pymupdf is not None:
             try:
-                import io
+                doc = pymupdf.open(stream=data, filetype="pdf")
+                count = len(doc)
+                doc.close()
+                return count
+            except Exception:
+                pass
+        try:
+            import io
 
-                reader = PdfReader(io.BytesIO(data))
-                return len(reader.pages)
-            except Exception as exc:
-                raise DocumentIngestionError(f"Could not parse PDF document: {exc}") from exc
+            reader = PdfReader(io.BytesIO(data))
+            return len(reader.pages)
+        except Exception as exc:
+            raise DocumentIngestionError(f"Could not parse PDF document: {exc}") from exc
 
     def ingest_local_pdf(
         self,
@@ -229,14 +235,15 @@ class ProductDocumentService:
         """Extract layout-aware text + tables per 1-based page using BOTH PyMuPDF and pdfplumber."""
         pages_out: List[Dict[str, Any]] = []
         fitz_texts: Dict[int, str] = {}
-        try:
-            with pymupdf.open(str(pdf_path)) as mdoc:
-                for idx in range(min(len(mdoc), max_pages)):
-                    page = mdoc[idx]
-                    # sort=True preserves natural reading order across multi-column brochures
-                    fitz_texts[idx + 1] = (page.get_text("text", sort=True) or "").strip()
-        except Exception as exc:
-            logger.warning("PyMuPDF text extraction warning on %s: %s", pdf_path.name, exc)
+        if pymupdf is not None:
+            try:
+                with pymupdf.open(str(pdf_path)) as mdoc:
+                    for idx in range(min(len(mdoc), max_pages)):
+                        page = mdoc[idx]
+                        # sort=True preserves natural reading order across multi-column brochures
+                        fitz_texts[idx + 1] = (page.get_text("text", sort=True) or "").strip()
+            except Exception as exc:
+                logger.warning("PyMuPDF text extraction warning on %s: %s", pdf_path.name, exc)
 
         plumber_tables: Dict[int, List[str]] = {}
         plumber_texts: Dict[int, str] = {}

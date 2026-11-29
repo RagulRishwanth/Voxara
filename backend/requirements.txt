@@ -16,7 +16,6 @@ supabase>=2.10.0
 mutagen>=1.47.0
 pypdf>=5.1.0
 pdfplumber>=0.11.4
-pymupdf>=1.25.0
 cryptography>=44.0.0
 beautifulsoup4>=4.12.3
 tenacity>=9.0.0
