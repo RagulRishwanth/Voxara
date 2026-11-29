@@ -755,13 +755,6 @@ The platform brings together:
 </table>
 
 ---
-
-<p align="center">
-  <img
-    src="data/artifacts/Voxara%20Voice%20Intelligence%20Banner%20(1).png"
-    alt="Voxara - Intelligence Behind Voice"
-    width="75%"
-  />
   <br />
   <strong>Voxara — Intelligence Behind Voice</strong>
   <br />
