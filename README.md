@@ -1,64 +1,369 @@
-# Voxara — Intelligence behind voice.
 
-**Voxara** is an AI-powered, voice-first sales intelligence platform built for insurance advisors. It converts live multilingual customer consultations into structured customer requirements, product-grounded meeting intelligence, follow-up drafts, and dual professional PDF reports — an internal **Agent Report** and a clean **Customer Consultation Summary** — all from a single LLM analysis call.
+<p align="center">
+  <img
+    src="data/artifacts/Voxara%20Voice%20Intelligence%20Banner%20(1).png"
+    alt="Voxara - Intelligence Behind Voice"
+    width="100%"
+  />
+</p>
+
+<h1 align="center">Voxara</h1>
+
+<p align="center">
+  <strong>Intelligence Behind Voice</strong>
+  <br />
+  AI-Powered Voice-First Sales Intelligence for Insurance Advisors
+</p>
+
+<p align="center">
+  <a href="https://voxara-sigma.vercel.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Voxara-0B84F3?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="https://github.com/RagulRishwanth/Voxara">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-black?logo=next.js" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Sarvam%20AI-Speech%20Recognition-00A884" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-AI%20Analysis-4285F4?logo=google" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" />
+</p>
 
 ---
 
-## Product Overview
+## Overview
 
-Insurance advisors conduct detailed, code-mixed conversations (Tamil + English, Hindi + English, and other Indian languages) covering family demographics, medical disclosures, budgets, and multiple insurance plans. Manually writing meeting notes, checking official policy terms, tracking follow-ups, and creating separate customer-safe summaries is slow and error-prone.
+Voxara is an AI-powered, voice-first sales intelligence platform designed to simplify and streamline the workflow of insurance advisors and small insurance agencies.
 
-**Voxara** automates the entire workflow end-to-end while keeping the advisor in full control:
-- Captures consent-verified meeting audio directly in desktop or mobile browsers (or uploaded audio files).
-- Transcribes code-mixed speech accurately across both short and long meetings.
-- Grounds AI analysis against **verified, relational insurance product records** (Zero-RAG, no vector hallucinations).
-- Generates both an **Agent Intelligence PDF** and a **Customer Consultation Summary PDF** from the same single analysis.
+Insurance consultations frequently involve lengthy conversations covering customer requirements, family details, financial preferences, medical disclosures, coverage expectations, and follow-up discussions. Converting these conversations into structured records and actionable insights manually can be time-consuming and inconsistent.
+
+Voxara transforms customer consultations into structured business intelligence through an integrated voice-to-insight workflow.
+
+The platform captures meeting audio with customer consent, transcribes multilingual conversations using Sarvam AI, and analyses the resulting transcript using Google Gemini. It extracts relevant customer information, identifies insurance requirements, connects insights with structured insurance product information, and generates professional meeting documentation.
+
+Every completed consultation can produce two reports:
+
+- **Agent Intelligence Report:** Detailed internal documentation containing customer requirements, conversation insights, buying intent, product considerations, and recommended next steps.
+- **Customer Consultation Summary:** A customer-friendly document presenting consultation highlights and relevant information.
+
+Both reports are generated from the same structured AI analysis, avoiding an additional LLM analysis call.
+
+## Application Preview
+
+### Dashboard
+
+The dashboard provides a consolidated overview of customer interactions, meeting activity, pending follow-ups, and high-intent leads.
+
+<p align="center">
+  <img src="data/artifacts/Homepage.png" alt="Voxara Dashboard" width="100%" />
+</p>
+
+### Meeting Recording
+
+Voxara provides a dedicated meeting interface for recording customer consultations directly through the browser or uploading an existing audio recording.
+
+Before recording, the advisor must confirm that the customer has explicitly consented to audio recording and AI-assisted documentation.
+
+<p align="center">
+  <img src="data/artifacts/Recording.png" alt="Voxara Meeting Recording Interface" width="100%" />
+</p>
+
+### API Configuration
+
+Advisors can configure their own Sarvam AI and Google Gemini API credentials through the application settings.
+
+Credentials are encrypted on the backend and associated with the respective advisor account.
+
+<p align="center">
+  <img src="data/artifacts/ApiKeys.png" alt="Voxara API Configuration" width="100%" />
+</p>
 
 ---
 
 ## Key Features
 
-- **Consent-First Voice Recording & Audio Retention**: Browser `MediaRecorder` with a live Web Audio API waveform, pause/resume/cancel controls, IndexedDB crash recovery, and audio upload (`.aac`, `.mp3`, `.wav`, `.m4a`, `.webm`, `.ogg`, `.opus`).
-- **Automatic Customer-Wise Meeting Numbering**: Independent meeting sequences (`Meeting 01`, `Meeting 02`, ...) per customer, allocated only when real audio is submitted.
-- **Multilingual Speech-to-Text**: Default **Sarvam AI (`saaras:v4`)** Sync + Batch API routing, plus optional user-configured custom STT providers (`OpenAI Whisper`, `Groq Whisper`, `Deepgram Nova`, or OpenAI-compatible endpoints).
-- **Grounded Conversation Intelligence**: Default **Google Gemini (`google-genai`)** single-pass structured JSON extraction, plus optional custom LLM providers (`OpenAI`, `Anthropic Claude`, `Groq`, `OpenRouter`, or OpenAI-compatible endpoints).
-- **Structured Product Intelligence (Zero-RAG)**: Parses official insurer PDFs from `data/product_pdfs/` into relational tables with human-in-the-loop approval before use in meeting analysis.
-- **Dual PDF Generation (Agent + Customer)**: Generates two distinct, professionally designed Unicode/Tamil-capable PDFs from the same single Gemini analysis — zero extra LLM calls — dynamically branded with the advisor's **Agency Name**.
-- **Per-User Encrypted API Keys & Multi-Tenant Isolation**: Every advisor account has strictly isolated customers, meetings, reports, Light/Dark theme preferences, and Fernet-encrypted API credentials.
+### 1. Consent-First Voice Recording
+
+- Browser-based audio recording.
+- Live audio waveform visualization.
+- Recording controls for starting, pausing, resuming, and cancelling.
+- Customer consent confirmation before recording.
+- Support for uploading existing audio recordings.
+- Support for common formats such as AAC, MP3, WAV, M4A, and WebM.
+
+### 2. Multilingual Speech-to-Text
+
+Voxara integrates Sarvam AI for speech recognition and transcription.
+
+- Multilingual customer conversation transcription.
+- Support for code-mixed conversations, including Tamil and English.
+- Sarvam Saaras v4 transcription.
+- Synchronous and batch transcription workflows.
+- Support for short and long consultation recordings.
+
+### 3. AI-Powered Conversation Intelligence
+
+Google Gemini analyses the transcribed conversation and converts unstructured dialogue into structured customer intelligence.
+
+The analysis identifies:
+
+- Customer insurance requirements.
+- Family and demographic information.
+- Budget and affordability preferences.
+- Coverage expectations.
+- Relevant customer disclosures and preferences.
+- Buying intent and decision readiness.
+- Customer concerns and objections.
+- Important discussion points.
+- Recommended next steps and follow-up actions.
+
+### 4. Insurance Product Intelligence
+
+Voxara incorporates a structured insurance product intelligence system to connect customer requirements with relevant insurance product information.
+
+- Processes official insurance product brochures and PDFs.
+- Extracts relevant plan information into structured records.
+- Maintains product details in relational database tables.
+- Supports product information review and management.
+- Makes structured product information available during analysis.
+
+The implementation uses structured relational product data rather than relying on vector-based retrieval for product information.
+
+### 5. Automatic Customer-Wise Meeting Numbering
+
+Every customer maintains an independent meeting sequence.
+
+For example:
+
+- Meeting 01
+- Meeting 02
+- Meeting 03
+
+Meeting numbers are allocated when meeting audio is submitted, providing a consistent chronological record of customer consultations.
+
+### 6. Dual PDF Report Generation
+
+Voxara generates two professionally formatted PDF documents from the same structured AI analysis.
+
+| Agent Intelligence Report | Customer Consultation Summary |
+|---|---|
+| Internal advisor documentation | Customer-facing documentation |
+| Detailed conversation insights | Consultation highlights |
+| Customer requirements and preferences | Relevant customer requirements |
+| Buying intent and objections | Important discussion points |
+| Recommended next steps | Follow-up information |
+
+Additional capabilities include Unicode-compatible PDF generation and Tamil language font support.
+
+### 7. Customer and Meeting Management
+
+- Maintain individual customer profiles.
+- Associate consultations with specific customers.
+- Track customer-wise meeting history.
+- Retrieve previously generated reports.
+- Search and filter meeting records.
+- Track follow-up requirements and customer intent.
+
+### 8. Follow-Up Intelligence
+
+Based on meeting analysis, Voxara generates actionable follow-up information.
+
+- Suggested next steps for the advisor.
+- Customer-specific follow-up recommendations.
+- WhatsApp-ready follow-up message drafts.
+- Important discussion points to revisit.
+
+The advisor remains responsible for reviewing and sending customer communications.
+
+### 9. Secure API Configuration
+
+Advisors can configure their own AI provider credentials.
+
+- Per-advisor API key configuration.
+- Server-side credential encryption using Fernet.
+- Account-specific credential association.
+- Connection testing through the application.
+- No requirement to hardcode provider keys in the frontend.
+
+### 10. Responsive Interface and Appearance
+
+- Dark and light theme support.
+- Responsive dashboard and meeting interfaces.
+- Advisor profile configuration.
+- Centralized API settings.
+- Simplified navigation for everyday advisor workflows.
+
+---
+
+## Application Workflow
+
+Voxara follows a structured pipeline that transforms a customer conversation into actionable insurance sales intelligence.
+
+```mermaid
+flowchart TD
+    A["Advisor selects or creates a customer"] --> B["Meeting Setup"]
+    B --> C["Customer Recording Consent"]
+    C --> D["Record Audio or Upload Recording"]
+    D --> E["Sarvam AI - Speech-to-Text"]
+    E --> F["Multilingual Transcript"]
+    F --> G["Google Gemini - Conversation Analysis"]
+    H["Structured Insurance Product Database"] --> G
+    G --> I["Structured Customer Intelligence"]
+    I --> J["Meeting Summary and Follow-up Suggestions"]
+    I --> K["Agent Intelligence Report"]
+    I --> L["Customer Consultation Summary"]
+    J --> M["Customer Meeting History"]
+    K --> M
+    L --> M
+```
+
+### Workflow Stages
+
+| Stage | Component | Responsibility |
+|---|---|---|
+| 1 | Customer Management | Selects or creates the customer profile |
+| 2 | Meeting Setup | Configures meeting details and language |
+| 3 | Consent Verification | Confirms customer permission for recording |
+| 4 | Audio Capture | Records or uploads the consultation |
+| 5 | Sarvam AI | Converts audio into text |
+| 6 | Google Gemini | Extracts structured customer intelligence |
+| 7 | Product Intelligence | Supplies structured insurance product information |
+| 8 | Report Generation | Creates agent and customer PDF reports |
+| 9 | Follow-Up Intelligence | Produces suggested actions and message drafts |
+| 10 | Meeting History | Maintains customer-wise consultation records |
+
+---
+
+## System Architecture
+
+Voxara is organized into two independently deployable services: a Next.js frontend and a FastAPI backend.
+
+```mermaid
+flowchart TB
+    subgraph FRONTEND["Frontend - Next.js"]
+        A["Advisor Dashboard"]
+        B["Customer Management"]
+        C["Meeting Recording"]
+        D["Product Intelligence"]
+        E["Reports and Settings"]
+    end
+
+    subgraph BACKEND["Backend - FastAPI"]
+        F["REST API"]
+        G["Authentication and Authorization"]
+        H["Meeting Processing"]
+        I["AI Provider Integration"]
+        J["Product Intelligence Service"]
+        K["PDF Generation"]
+        L["Database and Storage"]
+    end
+
+    subgraph AI["External AI Services"]
+        M["Sarvam AI - Saaras v4"]
+        N["Google Gemini"]
+    end
+
+    A --> F
+    B --> F
+    C --> F
+    D --> F
+    E --> F
+
+    F --> G
+    G --> H
+    H --> I
+    I --> M
+    I --> N
+    H --> J
+    J --> L
+    H --> K
+    K --> L
+    H --> L
+```
+
+### Frontend
+
+The frontend provides the advisor-facing application, including:
+
+- Dashboard and activity overview.
+- Customer profile management.
+- Meeting creation and audio recording.
+- Product information interface.
+- Reports and meeting history.
+- API key and advisor profile settings.
+
+### Backend
+
+The backend handles the core application logic:
+
+- Authentication and advisor-specific data access.
+- Audio processing and transcription orchestration.
+- AI provider communication.
+- Structured conversation analysis.
+- Insurance product information management.
+- PDF report generation.
+- API credential encryption.
+- Database operations and file storage.
+
+### AI Processing
+
+| Provider | Model / Service | Purpose |
+|---|---|---|
+| Sarvam AI | Saaras v4 | Speech-to-text transcription |
+| Google Gemini | `gemini-3.5-flash-lite` | Structured conversation intelligence |
 
 ---
 
 ## Technology Stack
 
-- **Frontend**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide Icons, Space Grotesk + Inter typography.
-- **Backend**: FastAPI, Uvicorn, Python 3.12, Pydantic v2, ReportLab (with Noto/Lohit Tamil Unicode fonts), Cryptography (Fernet), PyMuPDF / pdfplumber / pypdf.
-- **AI Providers**: Sarvam AI (`saaras:v4`), Google Gemini (`google-genai`), plus pluggable custom Voice & LLM providers.
-- **Database & Storage**: Zero-config SQLite + local persistent volumes for Docker/local dev; Supabase PostgreSQL + Storage for cloud production.
+### Frontend
 
----
+| Technology | Purpose |
+|---|---|
+| Next.js 15 | React application framework |
+| React 19 | User interface |
+| TypeScript | Type-safe application development |
+| Tailwind CSS | Styling and responsive layouts |
+| Lucide Icons | Interface icons |
 
-## Project Architecture
+### Backend
 
-Voxara is structured as **two independent deployable services**:
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Backend development |
+| FastAPI | REST API framework |
+| Uvicorn | ASGI server |
+| Pydantic | Data validation |
+| ReportLab | PDF generation |
+| Cryptography (Fernet) | API credential encryption |
+| PyMuPDF | PDF processing |
+| pdfplumber | PDF text extraction |
+| pypdf | PDF document processing |
 
-```text
-┌──────────────────────────────────────────────────────────┐
-│  Frontend Service (Next.js 15 — Vercel or Docker :3000)  │
-│  Calls backend via NEXT_PUBLIC_API_BASE_URL              │
-└────────────────────────────┬─────────────────────────────┘
-                             │ REST API (HTTPS / HTTP)
-                             ▼
-┌──────────────────────────────────────────────────────────┐
-│  Backend Service (FastAPI — Render/Railway/Docker :8000) │
-│  ├── Auth & Multi-Tenant Isolation                       │
-│  ├── Per-User Fernet-Encrypted API Key Vault             │
-│  ├── Sarvam AI / Custom Voice Transcription              │
-│  ├── Gemini / Custom LLM Structured Analysis (1 call)    │
-│  ├── Zero-RAG Relational Product Intelligence            │
-│  ├── Dual ReportLab PDF Engine (Agent + Customer PDFs)   │
-│  └── SQLite/Volumes (Local/Docker) or Supabase (Prod)    │
-└──────────────────────────────────────────────────────────┘
-```
+### AI and Intelligence
+
+| Technology | Purpose |
+|---|---|
+| Sarvam AI Saaras v4 | Multilingual speech recognition |
+| Google Gemini | Conversation analysis and structured extraction |
+
+### Database and Infrastructure
+
+| Technology | Purpose |
+|---|---|
+| SQLite | Local database option |
+| Supabase PostgreSQL | Cloud database option |
+| Supabase Storage | Cloud storage integration |
+| Docker | Containerization |
+| Docker Compose | Multi-service orchestration |
+| Vercel | Frontend deployment |
+| Render | Backend deployment |
 
 ---
 
@@ -66,137 +371,408 @@ Voxara is structured as **two independent deployable services**:
 
 ```text
 Voxara/
+│
 ├── backend/
-│   ├── app/                  # FastAPI routes, services, schemas, SQLite/Supabase repos
-│   ├── Dockerfile            # Python 3.12-slim + Tamil Unicode fonts
-│   ├── requirements.txt      # Backend Python dependencies
-│   └── .env.example          # Backend environment template
+│   ├── app/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── schemas/
+│   │   └── repositories/
+│   │
+│   ├── Dockerfile
+│   ├── requirements.txt
+│   └── .env.example
+│
 ├── frontend/
-│   ├── src/                  # Next.js App Router pages, components, API client, types
-│   ├── public/               # voxara-logo.png, manifest.webmanifest
-│   ├── Dockerfile            # Multi-stage Node 20 Alpine production build
-│   ├── package.json          # Frontend dependencies & build scripts
-│   ├── package-lock.json
-│   ├── next.config.ts
-│   ├── .dockerignore
-│   └── .env.example          # Frontend environment template
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   └── types/
+│   │
+│   ├── public/
+│   ├── Dockerfile
+│   ├── package.json
+│   └── .env.example
+│
 ├── data/
-│   └── product_pdfs/         # Official insurer brochures for Product Intelligence
+│   ├── artifacts/
+│   │   ├── ApiKeys.png
+│   │   ├── Homepage.png
+│   │   ├── Recording.png
+│   │   └── Voxara Voice Intelligence Banner (1).png
+│   │
+│   ├── product_pdfs/
+│   └── seed_products.json
+│
 ├── supabase/
-│   └── migrations/           # PostgreSQL / Supabase schema migrations (001–007)
-├── docker-compose.yml        # Single-command full-stack Docker setup
+│   └── migrations/
+│
 ├── .dockerignore
+├── .env.example
 ├── .gitignore
-├── .env.example              # Root environment template (placeholder values only)
+├── docker-compose.yml
 └── README.md
 ```
 
 ---
 
-## Docker Deployment (Single Command — No `.env` Required)
+## Getting Started
 
-You do **not** need a `.env` file or any API keys to launch Voxara with Docker:
+### Prerequisites
+
+- Git
+- Docker Desktop or Docker Engine
+- Docker Compose
+
+For development without Docker:
+
+- Python 3.12
+- Node.js 20+
+- npm
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/RagulRishwanth/Voxara.git
+cd Voxara
+```
+
+### 2. Run with Docker Compose
+
+Build and launch the application:
 
 ```bash
 docker compose up --build
 ```
 
-| Service | URL | Port Mapping |
-| --- | --- | --- |
-| **Voxara Web App (Frontend)** | http://localhost:3000 | `3000:3000` |
-| **Voxara API & Swagger Docs** | http://localhost:8000/docs | `8000:8000` |
-| **Backend Health Check** | http://localhost:8000/api/health | `8000:8000` |
+| Service | Local URL |
+|---|---|
+| Voxara Web Application | http://localhost:3000 |
+| FastAPI Backend | http://localhost:8000 |
+| Swagger API Documentation | http://localhost:8000/docs |
+| Backend Health Check | http://localhost:8000/api/health |
 
-### Demo Advisor Login
-1. Open http://localhost:3000 (redirects to `/login`).
-2. Click **Fill Demo Advisor Credentials** (`agent@insurevoice.in` / `InsureVoice@2026`) or register a new advisor account with your own Agency Name.
-3. Click **Sign In** — the main dashboard loads immediately without API keys.
-
----
-
-## Local Development (Without Docker)
-
-### Prerequisites
-- Python 3.11+ (3.12 recommended)
-- Node.js 20+ and npm
+Stop the services:
 
 ```bash
-# Terminal 1 — Backend (Port 8000)
-python -m venv venv
-# Windows PowerShell: .\venv\Scripts\Activate.ps1  |  macOS/Linux: source venv/bin/activate
-pip install -r backend/requirements.txt
-uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0 --port 8000
+docker compose down
+```
 
-# Terminal 2 — Frontend (Port 3000)
+### 3. Local Development Without Docker
+
+#### Backend Setup
+
+From the repository root:
+
+```bash
+python -m venv venv
+```
+
+Activate the environment.
+
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r backend/requirements.txt
+```
+
+Start the backend:
+
+```bash
+uvicorn app.main:app --app-dir backend --reload --host 0.0.0.0 --port 8000
+```
+
+Backend URL:
+
+```text
+http://localhost:8000
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+#### Frontend Setup
+
+Open another terminal:
+
+```bash
 cd frontend
 npm install
+```
+
+Configure the backend URL in the frontend environment:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+Start the frontend:
+
+```bash
 npm run dev
+```
+
+Frontend URL:
+
+```text
+http://localhost:3000
 ```
 
 ---
 
-## Frontend Deployment on Vercel
+## API Configuration
 
-The Next.js frontend is designed to deploy independently on **Vercel** while connecting to your hosted FastAPI backend.
+Voxara allows advisors to configure their AI provider credentials directly through the application.
 
-1. Import this repository into [Vercel](https://vercel.com/new).
-2. Set **Root Directory** to `frontend`.
-3. Keep Framework Preset as **Next.js** (build command `npm run build`, install command `npm ci`).
-4. Add the following **Environment Variable** in Vercel Project Settings:
+Navigate to:
 
-| Variable | Value |
-| --- | --- |
-| `NEXT_PUBLIC_API_BASE_URL` | `https://your-backend-domain.example.com` *(no trailing slash)* |
+**Settings & API Keys → API Configuration**
 
-5. Deploy. Ensure your hosted backend's `FRONTEND_URL` environment variable includes your Vercel domain (e.g. `https://voxara.vercel.app`) for CORS.
+### Sarvam AI
 
----
+Sarvam AI is responsible for converting customer meeting audio into text.
 
-## Backend Deployment Requirements
+1. Create an API subscription through Sarvam AI.
+2. Obtain the API key.
+3. Open Voxara Settings.
+4. Enter the Sarvam AI API key.
+5. Save the key.
+6. Use Test Connection to verify the configuration.
 
-The FastAPI backend is a stateful Python service (handling long-running background transcription/analysis jobs, ReportLab PDF generation, and file storage) and should be deployed on a container-friendly host such as **Render**, **Railway**, **Fly.io**, or **Google Cloud Run** using `backend/Dockerfile` with the repository root as the Docker build context.
+Website: https://www.sarvam.ai/
 
-Required production backend configuration:
-- **Container**: Build with `backend/Dockerfile` (includes Python 3.12 + Tamil Unicode fonts + `data/product_pdfs/`).
-- **Port**: `8000` (`uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port 8000`).
-- **Health Check**: `GET /api/health`.
-- **Environment Variables**:
-  - `APP_ENV=production`
-  - `FRONTEND_URL=https://your-vercel-app.vercel.app`
-  - `API_KEY_ENCRYPTION_SECRET=<strong-random-32+-char-secret>`
-  - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (recommended for cloud persistence; apply SQL files in `supabase/migrations/` in order `001` through `007`).
+### Google Gemini
 
----
+Google Gemini processes the transcript and generates structured conversation intelligence.
 
-## Environment Variable Configuration
+1. Open Google AI Studio.
+2. Generate a Gemini API key.
+3. Open Voxara Settings.
+4. Enter the Gemini API key.
+5. Save the key.
+6. Use Test Connection to verify the configuration.
 
-See [.env.example](.env.example), [backend/.env.example](backend/.env.example), and [frontend/.env.example](frontend/.env.example) for all available variables.
+Website: https://aistudio.google.com/
 
-- **No `.env` file is required** to start Voxara in Docker or local development.
-- `SARVAM_API_KEY` and `GEMINI_API_KEY` are **optional at startup** — missing keys never block login or dashboard access.
+### Credential Security
 
----
-
-## In-App API Key Configuration
-
-Advisors configure their own API keys securely inside the app:
-1. Navigate to **Settings & API keys** (`/profile`).
-2. Enter your **Sarvam AI** key (speech-to-text) and **Google Gemini** key (conversation intelligence), then click **Test Connection**.
-3. Optionally expand **Custom Keys** to configure alternative Voice (`OpenAI Whisper`, `Groq Whisper`, `Deepgram Nova`) or LLM (`OpenAI`, `Anthropic Claude`, `Groq`, `OpenRouter`, or OpenAI-compatible) providers.
-4. All credentials are encrypted server-side with Fernet (`cryptography`) and strictly isolated per advisor account.
+- API keys are submitted to the backend.
+- Credentials are encrypted server-side using Fernet.
+- Stored credentials are associated with the respective advisor account.
+- Real API keys must never be committed to source control.
 
 ---
 
-## Database, Storage & Product Intelligence Assets
+## Deployment
 
-- **Docker Persistence**: `docker-compose.yml` mounts two named volumes (`voxara_data` → `/app/backend/data` for SQLite; `voxara_storage` → `/app/backend/storage` for audio and PDFs) so all data survives `docker compose restart`.
-- **Product Intelligence Assets**: Official insurer PDFs in `data/product_pdfs/` are copied into `/app/data/product_pdfs/` during the backend Docker build so Product Intelligence imports work immediately in containerized deployments.
+Voxara supports independent deployment of its frontend and backend.
+
+### Frontend - Vercel
+
+The frontend is deployed using Vercel.
+
+**Live Application:** https://voxara-sigma.vercel.app/
+
+Typical deployment configuration:
+
+| Setting | Value |
+|---|---|
+| Framework | Next.js |
+| Root Directory | `frontend` |
+| Deployment Platform | Vercel |
+
+Configure the backend API URL using the appropriate environment variable:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=https://your-backend-domain.example.com
+```
+
+### Backend - Render
+
+The backend is containerized using Docker and deployed independently.
+
+Typical deployment configuration:
+
+| Setting | Value |
+|---|---|
+| Runtime | Docker |
+| Root Directory | Repository root |
+| Dockerfile Path | `backend/Dockerfile` |
+| Health Check Path | `/api/health` |
+| Service Port | Runtime-provided port |
+
+The backend requires the appropriate production environment variables, including:
+
+- `APP_ENV`
+- `FRONTEND_URL`
+- `API_KEY_ENCRYPTION_SECRET`
+- Database configuration, where applicable.
+- Supabase configuration, when using Supabase services.
+
+Production deployments should use persistent database and file storage rather than relying on temporary container filesystem storage.
 
 ---
 
-## Troubleshooting
+## Database and Storage
 
-- **Ports `3000` or `8000` already in use**: Stop any local `uvicorn` or `next dev` server before running `docker compose up --build`.
-- **Frontend cannot reach backend in production**: Verify `NEXT_PUBLIC_API_BASE_URL` in Vercel points to your HTTPS backend URL and that `FRONTEND_URL` on the backend matches your Vercel origin.
-- **Microphone recording unavailable**: Browsers require `http://localhost:3000` or HTTPS for `getUserMedia`. Use **Upload Audio Recording** as an alternative.
-- **Reset Docker volumes**: Run `docker compose down -v` to clear local SQLite and storage volumes for a fresh start.
+Voxara supports local development and cloud-oriented storage configurations.
+
+### Local Development
+
+- SQLite provides a lightweight relational database option.
+- Docker Compose can use persistent volumes for configured application data.
+- Product information is maintained through structured database records.
+
+### Cloud Configuration
+
+Supabase integration provides:
+
+- PostgreSQL database connectivity.
+- Cloud storage capabilities.
+- Database migrations.
+- A foundation for persistent application data.
+
+### Insurance Product Data
+
+Official insurer product brochures are maintained under:
+
+```text
+data/product_pdfs/
+```
+
+These documents provide the source material for structured insurance product information.
+
+The product intelligence workflow extracts information from these documents and makes the resulting records available to the application.
+
+---
+
+## Security and Privacy
+
+Voxara is designed around advisor-specific data access and consent-based meeting capture.
+
+Key considerations:
+
+- Explicit customer consent is required before recording a consultation.
+- AI processing is initiated as part of the advisor's meeting workflow.
+- API credentials are encrypted server-side.
+- Customer and meeting records are associated with advisor accounts.
+- Production deployments should use HTTPS.
+- Secrets must be configured through environment variables or secure deployment settings.
+
+Insurance consultations may contain personal, financial, and medical information. Advisors should obtain appropriate consent and handle customer information in accordance with applicable privacy requirements and organizational policies.
+
+---
+
+## Limitations and Dependencies
+
+Voxara relies on external AI providers for its core speech recognition and conversation intelligence capabilities.
+
+| Dependency | Impact |
+|---|---|
+| Sarvam AI | Required for the configured speech transcription workflow |
+| Google Gemini | Required for the configured conversation analysis workflow |
+| Database service | Required for persistent customer and meeting records |
+| Storage service | Required for persistent audio and generated report storage |
+
+Additional considerations:
+
+- AI provider availability and API limits can affect processing time.
+- Transcription quality depends on audio clarity, background noise, accents, and code-mixing.
+- AI-generated insights and product-related recommendations should be reviewed by the advisor.
+- Product information depends on the accuracy and completeness of imported insurer documentation.
+- API usage may incur costs based on audio duration, transcription requests, and LLM token consumption.
+- Production deployments require appropriate persistent storage and security configuration.
+
+Voxara is an AI-assisted sales intelligence tool. It does not replace professional insurance advice, insurer policy documentation, underwriting decisions, or regulatory compliance processes.
+
+---
+
+## Future Enhancements
+
+Potential areas for further development include:
+
+- Expanded support for Indian regional languages.
+- Advanced customer engagement and follow-up tracking.
+- Automated follow-up reminders and calendar integration.
+- Enhanced product comparison and recommendation workflows.
+- Advanced analytics for advisor performance and conversion trends.
+- Team-level dashboards for insurance agencies.
+- Deeper integration with insurance CRM platforms.
+- Additional AI provider integrations.
+- Enhanced reporting and business intelligence capabilities.
+
+---
+
+## Hackathon Project
+
+Voxara demonstrates how speech recognition, large language models, structured product intelligence, and document automation can be combined to address a practical workflow challenge in the insurance industry.
+
+The project focuses on reducing manual administrative work for insurance advisors while improving the consistency and usefulness of customer consultation records.
+
+The platform brings together:
+
+- Multilingual voice transcription.
+- AI-powered conversation intelligence.
+- Structured insurance product information.
+- Customer and meeting management.
+- Automated report generation.
+- Secure advisor-level API configuration.
+
+**The objective is simple: turn insurance conversations into structured intelligence and actionable next steps.**
+
+---
+
+## Contributors
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/RagulRishwanth">
+        <img src="https://github.com/RagulRishwanth.png" width="100px;" alt="Ragul Rishwanth"/>
+        <br />
+        <sub><b>Ragul Rishwanth P</b></sub>
+      </a>
+      <br />
+      Project Developer
+    </td>
+    <td align="center">
+      <a href="https://github.com/Poorni-DataScientist">
+        <img src="https://github.com/Poorni-DataScientist.png" width="100px;" alt="Poorni"/>
+        <br />
+        <sub><b>Poorni</b></sub>
+      </a>
+      <br />
+      Contributor
+    </td>
+  </tr>
+</table>
+
+---
+
+<p align="center">
+  <img
+    src="data/artifacts/Voxara%20Voice%20Intelligence%20Banner%20(1).png"
+    alt="Voxara - Intelligence Behind Voice"
+    width="75%"
+  />
+  <br />
+  <strong>Voxara — Intelligence Behind Voice</strong>
+  <br />
+  Turning conversations into intelligence.
+</p>
