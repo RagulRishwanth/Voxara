@@ -77,6 +77,14 @@ Credentials are encrypted on the backend and associated with the respective advi
 
 ---
 
+## 🎬 Project Demo
+
+Watch Voxara in action! This demonstration showcases the end-to-end workflow, from customer meeting capture and multilingual transcription to AI-powered conversation analysis, product intelligence, and automated report generation.
+
+[![Voxara – Intelligence Behind Voice](https://img.youtube.com/vi/QZ8Fc55obUI/maxresdefault.jpg)](https://youtu.be/QZ8Fc55obUI)
+
+**▶ [Watch the Full Demo on YouTube](https://youtu.be/QZ8Fc55obUI)**
+
 ## Key Features
 
 ### 1. Consent-First Voice Recording
